@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  
+}
+
+.container {
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 4px #ff2e63;
+}
+
+button {
+  background: #ff4b5c;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ff2e63;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Floating hearts background */
+.floating-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -10px;
+  animation: floatUp 6s linear infinite;
+  color: #ffbfd8;
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(1); opacity: 0.8;}
+  100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+}
+
+/* Final hearts animation */
+.hearts::before,
+.hearts::after {
+  content: "💖 💞 💕 💓 💗 💘";
+  position: absolute;
+  width: 100%;
+  animation: float 4s infinite linear;
+  font-size: 25px;
+}
+
+@keyframes float {
+  0% {transform: translateY(100px); opacity: 0;}
+  50% {opacity: 1;}
+  100% {transform: translateY(-500px); opacity: 0;}
+}
+
+/* Typewriter text */
+#loveText {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 20px;
+  line-height: 1.8;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px #ff2e63;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  #loveText {
+    font-size: 16px;
+    max-width: 90%; /* allow some padding on sides */
+    line-height: 1.6;
+  }
+
+  button {
+    padding: 8px 20px;
+    font-size: 16px;
+  }
+
+  h1, h2 {
+    font-size: 22px;
+  }
+}
+.final-msg {
+  font-size: 22px;
+  margin-top: 20px;
+  text-align: center;
+  text-shadow: 1px 1px 2px #ff2e63;
+  color: #fff;
+  animation: fadeIn 2s ease forwards;
+}
+
+.confetti span {
+  position: absolute;
+  font-size: 20px;
+  animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {transform: translateY(-10px);}
+  100% {transform: translateY(100vh);}
+}
